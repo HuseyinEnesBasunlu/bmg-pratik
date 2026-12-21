@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BMG Pratik Defteri</title>
+<meta name="claude:search" content="Bilgisayar Mühendisliğine Giriş için Türkçe çoktan seçmeli pratik testi. Her testte havuzdan 25 soru karışık sırayla gelir, sonunda yanlışlar kısa bilgilerle özetlenir. Kareli defter görünümlü final çalışma uygulaması.">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfdff;--grid:#dcebf7;--ink:#16263d;--blue:#1d5fae;--red:#c22f2f;--green:#1d7a4c;--card:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a2a;--grid:#1c2c45;--ink:#e6eefb;--blue:#8abaff;--red:#ff8f87;--green:#72d6a2;--card:#15223a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a2a;--grid:#1c2c45;--ink:#e6eefb;--blue:#8abaff;--red:#ff8f87;--green:#72d6a2;--card:#15223a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px;color:var(--ink);font:17px/1.5 'Atkinson Hyperlegible',system-ui,sans-serif}
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+main{max-width:640px;margin:auto;padding:24px 16px 48px}
+h1,h2{font-family:'Bricolage Grotesque',sans-serif;line-height:1.15;margin:0 0 12px}
+h1{font-size:2.2rem;color:var(--blue)}h2{font-size:1.3rem}
+button{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--blue);border-radius:6px;padding:11px 16px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt{display:block;width:100%;text-align:left;margin:10px 0}
+.opt[aria-pressed=true],.go{background:var(--blue);color:var(--bg)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button:disabled{opacity:.4}
+progress{width:100%;accent-color:var(--blue)}
+.note{background:var(--card);border-left:4px solid var(--red);padding:12px 14px;margin:14px 0}
+.note p{margin:4px 0}.bad{color:var(--red)}.ok{color:var(--green)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const P={
+"Algoritma ve veri yapıları":`Algoritmanın bir noktada bitmesi hangi özelliktir?|Finiteness|Generality|Modularity|Clarity|Algoritma sonsuz döngüye girmeden sonlanmalı.
+Benzer problemlere uygulanabilme hangi özelliktir?|Generality|Finiteness|Independence|Traceability|Genellik: tek bir duruma özgü olmaz.
+Küçük bağımsız parçalara bölünebilme nedir?|Modularity|Effectiveness|Feasibility|Clarity|Modüller ayrı ayrı geliştirilebilir.
+Kod benzeri, insanların anlaması için yazılan ifade hangisi?|Pseudocode|Assembler|Makine dili|UML|Sözde kod bir programlama dili değildir.
+Döngü ve kontrol yapısı içermeyen algoritma?|Doğrusal|Mantıksal|Döngüsel|Özyinelemeli|Adımlar düz sırayla işlenir.
+Üyeleri aynı bellek alanını paylaşan yapı?|Union|Struct|Dizi|Ağaç|Union'da son yazılan değer geçerlidir.
+Farklı türde verileri bir arada tutan yapı?|Struct|Karakter|Tamsayı|Kesirli sayı|Struct'ta her üyenin kendi alanı vardır.
+Her elemanın sonraki elemanın adresini tuttuğu model?|Bağlantılı liste|Graf|Ağaç|Tablo|Linked List elemanları adresle bağlanır.
+Ağaçta en üstteki düğüm?|Root|Leaf|Child|Ara düğüm|Root kök, Leaf çocuksuz düğümdür.
+Geri alma (CTRL+Z) hangi mantıkla çalışır?|LIFO|FIFO|Hash|Sıralı erişim|Yığında son giren ilk çıkar.
+Kuyruk yapısının erişim kuralı?|FIFO|LIFO|Rastgele|İndeksli|İlk giren ilk çıkar.
+Grafta düğümleri birbirine bağlayan öğe?|Ayrıt|Kök|Yaprak|Kayıt|Graf düğüm ve ayrıtlardan oluşur.`,
+"Veri tabanı":`Hangisi yarı yapısal veridir?|JSON|SQL tablosu|Video|Fotoğraf|Etiket veya key-value vardır, katı tablo yoktur.
+Hangisi yapısal olmayan veridir?|Ses kaydı|Excel tablosu|XML|SQL tablosu|Önceden tanımlı veri modeli yoktur.
+Kayıtların tek tek tarandığı erişim?|Sıralı erişim|Hash erişimi|İndeksli erişim|Doğrudan erişim|Sequential Access baştan sona tarar.
+Anahtardan formülle adres hesaplayan yöntem?|Hashing|Sıralı erişim|Normalizasyon|Birleştirme|Çakışmada boş yere veya bağlı listeye yazılır.
+Tablo yapısını oluşturan dil?|DDL|DML|UML|XML|DDL yapıyı, DML veriyi yönetir.
+CRUD işlemleri hangi dile aittir?|DML|DDL|UML|HTML|Create, Read, Update, Delete.
+Her alanda tek değer tutulması hangi formdur?|1NF|2NF|3NF|4NF|1NF alanları atomik yapar.
+Anahtar olmayan sütunlar arası bağımlılığı kaldıran form?|3NF|1NF|2NF|4NF|3NF geçişli bağımlılığı giderir.
+Primary Key için doğru olan?|Tekrarsızdır, Null olamaz|Tekrarlıdır, Null olamaz|Tekrarlıdır, Null olabilir|Her tabloda ikiden fazladır|Her kaydı benzersiz tanımlar.
+Başka tablonun birincil anahtarını gösteren sütun?|Foreign Key|Unique Key|Aday anahtar|Constraint|İlişki kurmak için kullanılır.
+Veriyi uzunluk veya tür koşuluna bağlayan yapı?|Constraint|Domain|Rol|Entity|Örneğin TC'yi 11 haneli zorlamak.
+Öğrenci ve ders arasındaki ilişki türü?|Çoka-çok|Bire-bir|Bire-çok|Tekil|İki taraf da birçok kayıtla eşleşir.
+Doğum tarihinden bulunan yaş nedir?|Türetilen nitelik|Birleşik nitelik|Aday anahtar|Varlık kümesi|Başka bir nitelikten hesaplanır.
+Bir niteliğin alabileceği tüm değerler?|Etki alanı|Rol|Varlık|Anahtar|Domain: izin verilen değer kümesi.`,
+"Sıralama":`Her turda en küçüğü bulup başa koyan?|Selection Sort|Bubble Sort|Merge Sort|Quick Sort|Seçmeli sıralama en küçüğü seçer.
+Key'i soldaki sıralı kısma yerleştiren?|Insertion Sort|Selection Sort|Shell Sort|Merge Sort|Eklemeli sıralama büyükleri sağa kaydırır.
+8 elemanda Shell Sort gap dizisi (n/2)?|4, 2, 1|8, 4, 2|3, 2, 1|6, 3, 1|Gap her turda ikiye bölünür.
+Komşuları karşılaştırıp yer değiştiren?|Bubble Sort|Quick Sort|Merge Sort|Selection Sort|En büyük eleman her turda sona gider.
+[75,56,34] Bubble Sort ilk tur sonucu?|56, 34, 75|34, 56, 75|56, 75, 34|34, 75, 56|75 iki takasla sona gider.
+Pivot kullanan algoritma?|Quick Sort|Merge Sort|Shell Sort|Bubble Sort|Küçükler sola, büyükler sağa.
+Tek elemanlara bölüp birleştiren?|Merge Sort|Insertion Sort|Selection Sort|Bubble Sort|Böl ve birleştir yöntemi.
+[27,38] ve [3,43] birleşirken ilk alınan?|3|27|38|43|İki listenin başları karşılaştırılır.
+Shell Sort'ta gap 1 olunca hangisi gibi çalışır?|Insertion Sort|Quick Sort|Merge Sort|Selection Sort|Son tur eklemeli sıralamadır.`,
+"Ağlar":`Paketleri adrese göre yönlendiren OSI katmanı?|Ağ|Taşıma|Oturum|Fiziksel|3. katman: IP, ICMP.
+Şifreleme ve sıkıştırma hangi katmanda?|Sunum|Uygulama|Oturum|Ağ|6. katman veri biçimini yönetir.
+TCP ve UDP hangi katmandadır?|Taşıma|Ağ|Veri bağlantı|Fiziksel|4. katman uçtan uca iletir.
+TCP/IP modeli kaç katmanlıdır?|4|5|6|7|OSI 7, TCP/IP 4 katmanlı.
+Tek omurga hat kullanan topoloji?|Bus|Star|Ring|Mesh|Hat bozulursa herkes etkilenir.
+Merkezi birime bağlanan topoloji?|Star|Bus|Ring|Tree|Bir istasyon arızası ağı durdurmaz.
+Halka topolojisinde bilgi akışı?|Tek yönlü|Rastgele|Merkezden|Omurgadan|Her istasyon hedef adresi kontrol eder.
+Yalnızca hedef cihaza ileten cihaz?|Switch|Hub|Repeater|Modem kablosu|Hub ayrım yapmaz, Switch adrese bakar.
+Sinyali uzağa taşımak için güçlendiren?|Repeater|NIC|Switch|Tarayıcı|Ağı genişletmekte kullanılır.
+Ağ kartının benzersiz numarası?|MAC adresi|Port numarası|Alan adı|Seri hız|Her NIC'e üretimde verilir.
+Sırayla iki yönlü iletim?|Half-duplex|Full-duplex|Simplex|Paralel|Aynı anda gönderilemez.
+Işıkla veri ileten kablo?|Fiber optik|Koaksiyel|UTP|STP|Çekirdek, yansıtıcı kılıf, dış kılıf.
+Parazitli sanayi ortamında bakır kablo seçimi?|STP|UTP|Telefon kablosu|Güç kablosu|STP'de ekstra metal kalkan vardır.
+Bir kablonun diğerinin sinyalinden etkilenmesi?|Crosstalk|Jitter|Zayıflama|Yansıma|Jitter ise zamanlama farkıdır.
+Üniversite kampüsü/şehir ölçeğindeki ağ (nottaki)?|MAN|LAN|WAN|PAN|İnternet ise en geniş WAN'dır.`,
+"Donanım ve yazılım":`Harvard mimarisinin ayırıcı özelliği?|Komut ve veri belleği ayrı|Komut ve veri belleği ortak|Kontrol birimi yoktur|Giriş birimi yoktur|Von Neumann ortak bellek kullanır.
+İşlemci çevriminin sırası?|Fetch, Decode, Execute, Store|Decode, Fetch, Store, Execute|Fetch, Execute, Decode, Store|Store, Fetch, Decode, Execute|Al, çöz, işle, yaz.
+Genelde önbellekte kullanılan bellek?|SRAM|DRAM|ROM|SSD|SRAM hızlıdır, DRAM sistem belleğidir.
+1 MB kaç bayttır?|1.048.576|1.000.024|1.024.000|1.073.741|1024 x 1024.
+RPM neyi ölçer?|Dakikadaki devir|Saniyedeki komut|Saniyedeki bit|İnçteki nokta|Disk hızlarında kullanılır.
+MIPS neyi ifade eder?|Saniyede milyon komut|Dakikada milyon devir|Saniyede milyon bayt|İnçte milyon nokta|İşlemci komut hızı ölçüsü.
+RAM türünü ve kapasitesini belirleyen?|Chipset|Kasa|Monitör|BIOS pili|Yonga seti anakartın desteklediklerini belirler.
+Derleyici ve işletim sistemi hangi tür yazılım?|Sistem|Gömülü|Kurumsal|Legacy|Diğer programlara hizmet verir.
+Bir cihazın parçası olup onu denetleyen yazılım?|Gömülü|Sistem|Ağ uygulaması|Bilimsel|Genellikle gerçek zamanlıdır.
+Assembler nottaki hangi kuşaktır?|2.|1.|3.|5.|1. kuşak makine dilidir.`};
+const Q=[];for(const t in P)for(const l of P[t].split('\n')){const[q,a,b,c,d,i]=l.split('|');Q.push({t,q,a,o:[a,b,c,d],i})}
+const KEY='bmg-pratik';
+let S={seen:{},wrong:{},days:[],last:null};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const app=document.getElementById('app');
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()-n);return d.toLocaleDateString('sv')};
+function el(tag,text,props){const e=document.createElement(tag);if(text!=null)e.textContent=text;Object.assign(e,props);app.append(e);return e}
+function btn(box,text,fn,cls){const b=document.createElement('button');b.textContent=text;b.onclick=fn;b.className=cls||'';box.append(b);return b}
+let T,A,n;
+function home(){app.innerHTML='';
+let s=0,k=S.days.includes(day())?0:1;while(S.days.includes(day(k))){s++;k++}
+el('h1','BMG pratik defteri');
+el('p',`Havuzda ${Q.length} soru var. Her testte 25 tanesi karışık gelir, önce görmediklerin seçilir.`);
+el('p',`Çalışma serin: ${s} gün.`+(S.last?` Son test: ${S.last}.`:''));
+const r=el('div',null,{className:'row'});
+btn(r,'25 soruluk testi başlat',()=>start(false),'go');
+const w=Q.filter(x=>S.wrong[x.q]).length;
+if(w)btn(r,`Yanlışlarımı çalış (${w})`,()=>start(true))}
+function start(onlyWrong){
+let pool=mix(onlyWrong?Q.filter(x=>S.wrong[x.q]):Q);
+if(!onlyWrong)pool.sort((a,b)=>(S.seen[a.q]||0)-(S.seen[b.q]||0));
+T=mix(pool.slice(0,25)).map(x=>({...x,o:mix(x.o)}));A=[];n=0;show()}
+function show(){app.innerHTML='';const x=T[n];
+el('progress',null,{max:T.length,value:n+1});
+el('p',`Soru ${n+1} / ${T.length}, ${x.t}`);el('h2',x.q);
+x.o.forEach(o=>btn(app,o,()=>{A[n]=o;show()},'opt').setAttribute('aria-pressed',A[n]===o));
+const r=el('div',null,{className:'row'});
+btn(r,'Önceki',()=>{n--;show()}).disabled=!n;
+const nx=btn(r,n===T.length-1?'Testi bitir':'Sonraki',()=>{if(n===T.length-1)end();else{n++;show()}},'go');nx.disabled=!A[n];
+btn(r,'Testten çık',home)}
+function end(){app.innerHTML='';const bad=[];
+T.forEach((x,i)=>{S.seen[x.q]=(S.seen[x.q]||0)+1;if(A[i]===x.a)delete S.wrong[x.q];else{S.wrong[x.q]=1;bad.push([x,A[i]])}});
+const score=T.length-bad.length;S.last=`${score}/${T.length}`;if(!S.days.includes(day()))S.days.push(day());save();
+el('h1',`${score} / ${T.length} doğru`);
+if(!bad.length)el('p','Yanlışın yok.');else{
+const c={};bad.forEach(([x])=>c[x.t]=(c[x.t]||0)+1);
+el('p','Tekrar etmen gereken konular: '+Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([t,v])=>`${t} (${v} yanlış)`).join(', ')+'.');
+bad.forEach(([x,you])=>{const d=el('div',null,{className:'note'});
+[[x.q,''],['Senin cevabın: '+you,'bad'],['Doğru cevap: '+x.a,'ok'],[x.i,'']].forEach(([t,cl])=>{const p=document.createElement('p');p.textContent=t;p.className=cl;d.append(p)})})}
+const r=el('div',null,{className:'row'});btn(r,'Yeni test başlat',()=>start(false),'go');btn(r,'Ana sayfa',home);scrollTo(0,0)}
+home();
+</script>
+</body>
+</html>
