@@ -24,7 +24,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 button:disabled{opacity:.4}
 progress{width:100%;accent-color:var(--blue)}
 .note{background:var(--card);border-left:4px solid var(--red);padding:12px 14px;margin:14px 0}
-.note p{margin:4px 0}.bad{color:var(--red)}.ok{color:var(--green)}
+.note p{margin:4px 0}.bad{color:var(--red)}.ok{color:var(--green)}.rok{border-color:var(--green);border-width:2.5px}.rbad{border-color:var(--red);border-width:2.5px}.card{background:var(--card);border:1.5px dashed var(--blue);padding:10px 12px;margin-top:10px}.hint{font-size:.9rem;opacity:.85}
 </style>
 </head>
 <body>
@@ -59,12 +59,12 @@ Doğum tarihinden bulunan yaş nedir?|Türetilen nitelik|Birleşik nitelik|Aday 
 Bir niteliğin alabileceği tüm değerler?|Etki alanı|Rol|Varlık|Anahtar|Domain: izin verilen değer kümesi.`,
 "Sıralama":`Her turda en küçüğü bulup başa koyan?|Selection Sort|Bubble Sort|Merge Sort|Quick Sort|Seçmeli sıralama en küçüğü seçer.
 Key'i soldaki sıralı kısma yerleştiren?|Insertion Sort|Selection Sort|Shell Sort|Merge Sort|Eklemeli sıralama büyükleri sağa kaydırır.
-8 elemanda Shell Sort gap dizisi (n/2)?|4, 2, 1|8, 4, 2|3, 2, 1|6, 3, 1|Gap her turda ikiye bölünür.
+Shell Sort'ta gap nasıl belirlenir?|Eleman sayısı ikiye bölünerek|Eleman sayısı ikiyle çarpılarak|Rastgele seçilerek|Hep 1 alınarak|Gap her turda yarıya iner, son tur gap 1 (Insertion).
 Komşuları karşılaştırıp yer değiştiren?|Bubble Sort|Quick Sort|Merge Sort|Selection Sort|En büyük eleman her turda sona gider.
-[75,56,34] Bubble Sort ilk tur sonucu?|56, 34, 75|34, 56, 75|56, 75, 34|34, 75, 56|75 iki takasla sona gider.
+Bubble Sort'ta her turun sonunda dizinin sağında hangi eleman kalır?|En büyük eleman|En küçük eleman|Ortanca eleman|İlk eleman|Bu yüzden sonraki turda son elemanı kontrol etmeye gerek yok.
 Pivot kullanan algoritma?|Quick Sort|Merge Sort|Shell Sort|Bubble Sort|Küçükler sola, büyükler sağa.
 Tek elemanlara bölüp birleştiren?|Merge Sort|Insertion Sort|Selection Sort|Bubble Sort|Böl ve birleştir yöntemi.
-[27,38] ve [3,43] birleşirken ilk alınan?|3|27|38|43|İki listenin başları karşılaştırılır.
+Merge Sort'un ilk aşaması nedir?|Diziyi tek elemanlı parçalara bölmek|Pivot seçmek|En küçüğü bulmak|Komşuları takas etmek|Önce böl, sonra sıralı birleştir.
 Shell Sort'ta gap 1 olunca hangisi gibi çalışır?|Insertion Sort|Quick Sort|Merge Sort|Selection Sort|Son tur eklemeli sıralamadır.`,
 "Ağlar":`Paketleri adrese göre yönlendiren OSI katmanı?|Ağ|Taşıma|Oturum|Fiziksel|3. katman: IP, ICMP.
 Şifreleme ve sıkıştırma hangi katmanda?|Sunum|Uygulama|Oturum|Ağ|6. katman veri biçimini yönetir.
@@ -84,16 +84,148 @@ Bir kablonun diğerinin sinyalinden etkilenmesi?|Crosstalk|Jitter|Zayıflama|Yan
 "Donanım ve yazılım":`Harvard mimarisinin ayırıcı özelliği?|Komut ve veri belleği ayrı|Komut ve veri belleği ortak|Kontrol birimi yoktur|Giriş birimi yoktur|Von Neumann ortak bellek kullanır.
 İşlemci çevriminin sırası?|Fetch, Decode, Execute, Store|Decode, Fetch, Store, Execute|Fetch, Execute, Decode, Store|Store, Fetch, Decode, Execute|Al, çöz, işle, yaz.
 Genelde önbellekte kullanılan bellek?|SRAM|DRAM|ROM|SSD|SRAM hızlıdır, DRAM sistem belleğidir.
-1 MB kaç bayttır?|1.048.576|1.000.024|1.024.000|1.073.741|1024 x 1024.
+Bilgisayar ölçü birimlerinde her birim bir öncekinin kaç katıdır?|1024|1000|1048|512|Bayt, KB, MB, GB... her basamak 1024 kat.
 RPM neyi ölçer?|Dakikadaki devir|Saniyedeki komut|Saniyedeki bit|İnçteki nokta|Disk hızlarında kullanılır.
 MIPS neyi ifade eder?|Saniyede milyon komut|Dakikada milyon devir|Saniyede milyon bayt|İnçte milyon nokta|İşlemci komut hızı ölçüsü.
 RAM türünü ve kapasitesini belirleyen?|Chipset|Kasa|Monitör|BIOS pili|Yonga seti anakartın desteklediklerini belirler.
 Derleyici ve işletim sistemi hangi tür yazılım?|Sistem|Gömülü|Kurumsal|Legacy|Diğer programlara hizmet verir.
 Bir cihazın parçası olup onu denetleyen yazılım?|Gömülü|Sistem|Ağ uygulaması|Bilimsel|Genellikle gerçek zamanlıdır.
-Assembler nottaki hangi kuşaktır?|2.|1.|3.|5.|1. kuşak makine dilidir.`};
+Assembler nottaki hangi kuşaktır?|2.|1.|3.|5.|1. kuşak makine dilidir.`,
+"Algoritma ve akış şeması (slayt)":`Algoritmanın simgeler ve oklarla gösterilen biçimine ne denir?|Akış şeması|Pseudocode|Yapısal İngilizce|Makine kodu|Flowchart: adımlar kutularda, ilişkiler oklarla.
+Akış şemasında karar (denetim) simgesi hangisidir?|Eşkenar dörtgen|Dikdörtgen|Paralelkenar|Oval|Dikdörtgen işlem, paralelkenar giriş/çıkış, oval başla/bitir.
+Akış şemasında genel işlem hangi simgeyle gösterilir?|Dikdörtgen|Eşkenar dörtgen|Oval|Altıgen|Altıgen döngü simgesidir.
+Akış şemasında giriş/çıkış hangi simgeyle gösterilir?|Paralelkenar|Dikdörtgen|Oval|Daire|Daire bağlaç simgesidir.
+Pseudo kod nedir?|Algoritmanın yarı programlama dili, yarı konuşma diliyle yazılması|Algoritmanın simgelerle çizilmesi|Makine diliyle yazılmış kod|Derlenmiş program|Genelde belirli bir veri yapısına dayandırılmaz.
+Gerçek kod nedir?|Algoritmanın bir programlama diliyle yazılmış hali|Algoritmanın günlük dille anlatımı|Algoritmanın akış şeması|Algoritmanın matematiksel gösterimi|Belirli bir veri yapısı üzerinde gerçekleştirilir.
+Algoritma sözcüğü hangi bilim insanının adından türemiştir?|El-Harizmi|Pascal|Babbage|Leibniz|Harizmi 830'da El Cebr vel-Mukabele'yi yazdı.
+Doğrusal akış şemasının yapısı nasıldır?|Giriş, hesaplama, çıkış biçimindedir|Çok sayıda karar içerir|Adımlar tekrarlanır|Döngü simgesi içerir|Karar ve döngü yoktur.
+Döngüsel (yineli) akış şemalarının özelliği nedir?|Bir adım birden fazla kez kullanılır|Yalnız tek karar vardır|Adımlar hiç tekrar etmez|Giriş verisi yoktur|Sayaç tekrar sayısını kontrol eder.
+While döngüsünde koşul ne zaman kontrol edilir?|Döngünün başında|Döngünün sonunda|Yalnız ilk turda|Hiç kontrol edilmez|Koşul yanlışsa döngü bloğu hiç çalışmaz.
+Repeat-Until döngüsü ne zaman sona erer?|Until şartı doğru olunca|Şart yanlış olunca|İlk turdan sonra|Sayaç sıfır olunca|Şart döngü sonunda kontrol edilir.
+For döngüsü hangi durumda kullanılır?|Tekrar sayısı önceden belliyse|Tekrar sayısı bilinmiyorsa|Hiç tekrar yoksa|Yalnız karar için|Sayısı belli tekrarlarda tercih edilir.
+Değişkenler çalışma sırasında nerede geçici tutulur?|RAM|Sabit disk|BIOS|Monitör|Programdan çıkana kadar değerlerini korurlar.
+Global değişken nasıl tanımlanır?|Program başında, alt programlarda tekrar tanımlanmaz|Yalnız alt programda, çıkınca silinir|Yalnız döngü içinde|Diskte saklanır|Alt programdan çıkınca son değerini korur.
+Tanımlayıcı nedir?|Değişken, sabit gibi öğeleri adlandırmak için oluşturulan sözcük|Döngü sayaç değeri|Bellek adresi|Program çıktısı|Programcı tarafından belirlenir.
+Yanılmazlık özelliği ne demektir?|Aynı girişte yeniden çalışınca aynı sonuç çıkması|Algoritmanın hızlı olması|Sonsuz döngüye girmesi|Girişsiz çalışması|Slayttaki özelliklerden biri.
+Programa geçmeden önce algoritmadan sonra hangi adım gelir?|Programlama diliyle kodlama|Problemi irdeleme|Çözüm yolu seçme|Çıktı alma|Önce irdeleme, çözüm yolu, algoritma ve akış diyagramı, sonra kodlama.
+Programlama dillerinde insan diline en yakın düzey hangisidir?|Yüksek seviye (Pascal, Basic)|Orta seviye (C)|Alçak seviye (Assembly)|Makine dili|Assembly makineye yakındır.
+Hangisi yapısal dillere örnektir?|Pascal ve C|Basic|Assembly|Makine dili|Yapısal diller alt program veya fonksiyon kullanır.`,
+"Donanım ve yazılım (slayt)":`Nibble kaç bitten oluşur?|4|8|16|32|Byte 8 bit, Word 32 bit.
+Pixel nedir?|Ekrandaki en küçük birim|İnç başına nokta sayısı|Toplam nokta sayısı|Yenileme hızı|Noktacık.
+DPI neyi ifade eder?|İnç başına düşen nokta sayısı|Saniyedeki nokta sayısı|Ekran oranı|Dakikadaki devir|Yazıcı çözünürlüğü.
+Büyük harfli Bps neyi gösterir?|Saniyedeki bayt hızı|Saniyedeki bit hızı|Dakikadaki devir|Saniyedeki komut|Küçük harfli bps bit hızıdır.
+Flops neyi ifade eder?|Saniyedeki reel sayılı işlem sayısı|Saniyedeki komut sayısı|Dakikadaki devir|Saniyedeki bit sayısı|Kayan noktalı işlem hızı.
+Bellek hiyerarşisinde CPU'dan uzaklaştıkça ne olur?|Kapasite artar, erişim süresi uzar, bit maliyeti düşer|Hız ve maliyet artar|Kapasite azalır|Her şey sabit kalır|Registers en yakın, optik disk/teyp en uzak.
+Volatile bellek ne demektir?|Geçici bellek|Kalıcı bellek|Salt okunur bellek|Optik bellek|Non-volatile kalıcıdır.
+Modem sözcüğü neyin kısaltmasıdır?|Modülatör-demodülatör|Monitör-demonitör|Modül-model|Mobil-demon|Slayttaki açıklama.
+Hangisi bir ağ donanımıdır?|Router|Plotter|Scanner|GPU|Switch, Gateway, Firewall da ağ donanımıdır.
+CPU içinde aritmetik ve mantıksal işlemleri kim yapar?|ALU|Kontrol birimi|Cache|BIOS|Aritmetic Logic Unit.
+Hangisi bir işletim sistemidir?|Pardus|Oracle|PostgreSQL|Sybase|Diğerleri veri tabanı yönetim sistemleridir.
+Multitasking'de işler aynı anda çalışıyormuş gibi görünmesini ne sağlar?|Round Robin|FIFO|Hashing|Quick Sort|İşlemci aynı anda tek komut işler.
+Multithreading nedir?|Programın bölümlerini bağımsız thread'lere ayırıp birden fazla iş yapmak|Tek komut işlemek|Dosya sıkıştırmak|Ağ yönlendirmek|Program tek sıra çalışmak zorunda değil.
+Von Neumann mimarisinde hangileri bulunur?|Kontrol birimi, ALU, bellek, giriş/çıkış|Yalnız bellek|Yalnız işlemci|Yalnız disk|Notlardaki dört bileşen.
+Hangisi bilgi güvenliği unsurudur?|Bütünlük|Hız|Maliyet|Renk|Gizlilik, erişilebilirlik, yetkilendirme, inkar edilemezlik de var.
+Bir yazılım mühendisi için hangisi doğrudur?|Programcı değildir ama programcının tüm özelliklerine sahiptir|Yalnızca programcıdır|Kod yazmaz|Yalnız test eder|Notlardan.`,
+"Ağlar (slayt)":`Genlik neyi ifade eder?|Kablo üzerine düşen elektrik yükü miktarı|Birim saniyedeki çevrim|Çevrimin başlangıç farkı|Gecikme süresi|Frekans çevrim sayısı, faz başlangıç farkıdır.
+Frekans neyi ifade eder?|Birim saniyedeki çevrim sayısı|Elektrik yükü miktarı|Çevrim başlangıç farkı|Gürültü miktarı|Genlik, frekans ve faz değişebilir.
+Faz neyi gösterir?|İşaretin çevrimden ne kadar ileride başladığını|Elektrik yükünü|Saniyedeki çevrimi|Kablo uzunluğunu|Genlik ve frekanstan farklı.
+Analog sinyal hangi özelliktedir?|Sürekli, kesikli değil|0 ve 1 ile ifade edilir|Yalnız bilgisayarda üretilir|Kesiklidir|Doğadaki tüm sinyaller analogdur.
+Dijital sinyal nasıl ifade edilir?|1 ve 0 ile, kesiklidir|Sürekli akar|Sadece dalga olarak|Renkle|Bilgisayardaki sinyaller.
+Gönderilen veriyi bozma riski olan diğer sinyallerin tümüne ne denir?|Gürültü|Jitter|Zayıflama|Yansıma|Elektrik, optik, elektromanyetik sinyaller.
+İki bilgisayarın bitlerinin ağ ortamında karşılaşmasına ne denir?|Çarpışma|Yayılma|Gecikme|Yansıma|Aynı anda gönderimde olur.
+Bant genişliği neyi ifade eder?|Kanalın belirli sürede taşıyabileceği maksimum veri miktarı|Kablonun uzunluğu|Sinyalin zayıflaması|Cihaz sayısı|Genişse çok veri geçer.
+Tek yönlü, geri bildirimsiz veri akışı hangisidir?|Simplex|Half-duplex|Full-duplex|Paralel|Biri alıcı, biri gönderici.
+HTTP, FTP, SMTP hangi OSI katmanının protokolleridir?|Uygulama|Taşıma|Ağ|Fiziksel|7. katman.
+Ethernet, HDLC, Wi-Fi hangi OSI katmanındadır?|Veri bağlantı|Ağ|Oturum|Sunum|2. katman.
+Oturum katmanının görevi nedir?|İletişim oturumlarını başlatmak, yönetmek, sonlandırmak|Paketleri yönlendirmek|Bitleri iletmek|Verileri şifrelemek|5. katman.
+IP, ICMP, ARP, RARP hangi TCP/IP katmanındadır?|İnternet|Taşıma|Uygulama|Ağ arabirimi|3. katman.
+Ring topolojisinde hedef adres alıcının değilse bilgi ne olur?|İşlem dışı kalır|Geri gönderilir|Ağ kapanır|Hub'a gider|Her istasyon hedef adresi kontrol eder.
+Bus topolojisinde iki istasyon aynı anda gönderirse ne olur?|Hattaki trafik karışır|Ağ hızlanır|Hiçbiri etkilenmez|Merkez birim devreye girer|Tek omurga hat paylaşılır.
+Hiçbir yönlendirme yapmadan cihazları yalnızca birbirine bağlayan cihaz?|Hub|Switch|Router|Modem|Switch ise adrese göre iletir.
+Kablolu TV şirketlerinin kullandığı kablo hangisidir?|Koaksiyel|UTP|STP|Fiber optik|Bakır çekirdek ve metal tabaka.
+Fiber optikte yansıtıcı kılıfın görevi nedir?|Çekirdeği sarıp ışığın kaçmasını önler|Kabloyu nemden korur|Veriyi şifreler|Işığı üretir|Dış kılıf nem ve darbeden korur.`,
+"Yazılım mühendisliği":`Yazılım hangi bileşenlerin bir araya gelmesidir?|Mantık, veri, belge, insan, program|Yalnız kod ve veri|Donanım ve ağ|Kasa ve monitör|Notlardaki beş bileşen.
+Yazılım üretiminde ara üretimlerin düzenli kayda geçirilmesi hangi bileşendir?|Belge|Mantık|Veri|Program|Planlama, analiz, tasarım, gerçekleştirim belgelenir.
+Yazılımın insan bileşeni kaç boyutludur?|İki: geliştirenler ve kullananlar|Bir|Üç|Dört|Geliştirenler ve kullananlar.
+Yazılımın bakımı neden sürekli devam eder?|Program her olasılıkla test edilemez, gereksinimler değişir|Program hiç hata yapmaz|Donanım hiç değişmez|Belgeler silinir|İşletmeler dinamiktir.
+Yazılım mühendisi için hangisi doğrudur?|Programcı değildir ama programcının tüm özelliklerine sahiptir|Yalnızca programcıdır|Yalnız test yapar|Yalnız müşteriyle ilgilenir|Notlardan.
+Diğer programlara hizmet sunmak için hazırlanan yazılım türü hangisidir?|Sistem yazılımı|Gömülü yazılım|Kurumsal yazılım|Yapay zeka yazılımı|Derleyici, işletim sistemi.
+Bir ürünün parçası olan, gerçek zamanlı çalışan yazılım hangisidir?|Gömülü yazılım|Sistem yazılımı|Ağ uygulaması|Legacy yazılım|Denetim işlemleri yürütür.
+E-ticaret, B2B, B2C ve web servisleri hangi türe girer?|Ağ uygulamaları|Gömülü yazılım|Bilimsel yazılım|Sistem yazılımı|Web tarayıcıları da buna dahildir.
+Robotik, uzman sistemler ve örüntü tanıma hangi türdendir?|Yapay zeka uygulamaları|Gömülü yazılım|Kurumsal uygulama|Legacy yazılım|Sayısal olmayan algoritmalar kullanır.
+Cari hesap, otomasyon ve kelime işlem hangi türdendir?|Şirket/kurumsal uygulamalar|Sistem yazılımı|Gömülü yazılım|Bilimsel yazılım|Ticari iş gereksinimleri.
+Uzun süre kullanılan, yeni ihtiyaçlara esnetilemeyen yazılım hangisidir?|Eski yazılım (legacy)|Sistem yazılımı|Gömülü yazılım|Bilimsel yazılım|Yeniden tasarlanmalıdır.
+Hangisi yazılım mühendisinin görevlerindendir?|Müşteri ilişkisi kurmak, analiz, tasarım ve test|Yalnız donanım onarmak|Ağ kablosu çekmek|Veri tabanı silmek|Notlardaki görevler.
+Yazılım mühendisi adayında hangi özellik beklenir?|Mantık yürütme, matematiğe ilgi, ekip çalışması|Yalnız hız|Yalnız ezber|Yalnız bireysel çalışma|Yeni fikirlere açık olmalı.`,
+"İşletim sistemi ve programlama dilleri":`İşletim sistemi için hangisi doğrudur?|Donanım ile uygulamalar arasında yönetici çatı yazılımdır|Yalnız oyun çalıştırır|Sadece bir ağ kartıdır|Bir veri tabanı dilidir|Çok kullanıcılı, çoklu görev yönetimi yapar.
+Çoklu görev yönetimi hangi yazılımın özelliğidir?|İşletim sistemi|Derleyici|Modem|BIOS|Multitasking ve multithreading.
+Nesneye yönelik diller (Smalltalk, C++, Java) notlara göre hangi kuşaktadır?|3. kuşak|1. kuşak|2. kuşak|5. kuşak|Notlardaki sıralama.
+SQL notlara göre hangi kuşakta geçer?|4. kuşak|1. kuşak|2. kuşak|3. kuşak|Notlardaki sıralama.
+Yapay zeka ve paralel programlama hangi kuşaktadır?|5. kuşak|4. kuşak|3. kuşak|2. kuşak|CSP, OCCAM de burada.
+RISC, CISC, Von Neumann ve Harvard neyin yaklaşımlarıdır?|CPU mimarisi|Programlama dili|Ağ topolojisi|Veri modeli|Slayttaki CPU başlığı.
+Programlama dillerinde yapısal olmayan dil hangisidir?|Basic|Pascal|C|Fonksiyonlu diller|Go to ile dallanır.`,
+"Veri tabanı ve veri yapıları (ek)":`2NF'de ne yapılır?|Yalnız bir anahtara bağlı bilgi, o anahtarla başka tabloya taşınır|Her alana tek değer yazılır|Geçişli bağımlılık kaldırılır|Hiçbir şey yapılmaz|Kısmi bağımlılık giderilir.
+4NF neyi engeller?|Birden fazla bağımsız 1-n ilişkiyi|Null değerleri|Foreign key kullanımını|SQL sorgularını|Tablolar bölünür.
+Birleşik anahtar ne zaman kullanılır?|Tabloda aday anahtar yoksa, birkaç sütun birleştirilerek|Her tabloda zorunlu olarak|Yalnız Null için|Veri silmek için|Örneğin müşteri no, tarih ve ürün kodu.
+Varolma bağımlılığında üstün (dominant) varlık hangisidir?|Bölüm (öğrenci bağımlıdır)|Öğrenci|Ders|Not|Bölümsüz öğrenci olamaz.
+Bit düzeyinde erişim ne sağlar?|Her bit üzerinde bağımsız işlem yapmayı|Sıralamayı|Dosya silmeyi|Ağ yönlendirmeyi|True/false alanlarında kullanılır.
+Hash'te çakışma olursa ne yapılır?|Boş yere yerleştirilir ya da bağlı listeye dönüşür|Kayıt silinir|Ağ kapanır|Sıralı erişime geçilir|Aynı adrese düşen kayıtlar.
+DML için hangisi doğrudur?|Tablo içindeki ham verileri yönetir (CRUD)|Tabloları oluşturur|Dizin tasarlar|Ağ kurar|DDL dolabın tasarımı, DML kıyafetlerle ilgilenir.
+State machine nedir?|Sistemin davranışını durumlara indirger|Tablo ilişkisi|Bellek türü|Ağ kablosu|Durumlar düğüm, geçişler ayrıttır.`,
+"Yazılım mühendisliği (slayt)":`Yazılım mühendisliği nedir?|Mühendislik eylemlerinin disiplinli, sistematik ve nicelikli biçimde yazılıma uygulanması|Yalnızca program yazma işi|Donanım üretimi|Ağ kurulumu|Geliştirme, işletme ve bakım.
+Yazılım için hangisi doğrudur?|Program ve kullanım/bakım kılavuzu gibi belgelerden oluşan bir üründür|Yalnızca bir bilgisayar programıdır|Yalnızca donanımdır|Yalnızca veri tabanıdır|Belgeler de yazılımın parçasıdır.
+Hangisi yazılım krizleri listesinde yer almaz?|Donanım fiyatının artması|Bütçeyi aşma|Düşük kalite|Tasarlanan zamanın gerisinde kalma|Güvenilir olmayan yazılım da krizdir.
+Bilgisayarlaştırılmak istenen işin mevcut mantığını yansıtan bileşen hangisidir?|Mantık (algoritma)|Veri|Belge|Program|Yazılımın en önemli bileşenlerinden biridir.
+Yazılımın temel amacı nedir?|Veriyi bilgiye dönüştürmek|Donanım üretmek|Bilgiyi silmek|Ağ kurmak|Veri dış ortamdan alınabilir veya yazılımda üretilebilir.
+Yazılım ve donanım karşılaştırmasında hangisi doğrudur?|Yazılım geliştirilir, donanım üretilir|Yazılım üretilir, donanım geliştirilir|Yazılım fiziksel olarak aşınır|İkisi de fabrikada seri üretilir|Donanım seri üretilir.
+Yazılımın eskimesi nasıl tanımlanır?|Yeni ihtiyaçları karşılayamaması ve teknolojisinin eskimesi|Fiziksel aşınma|Pilin bitmesi|Isınma sorunu|Yazılım fiziksel olarak eskimez.
+Hata toleransı için kritik yazılımda hangi çözüm düşünülür?|Aynı işi yapan iki farklı eş yazılım yüklemek|Aynı yazılımı iki bilgisayara kopyalamak|Yazılımı silmek|Donanımı çoğaltmamak|Aynı kopya aynı hatayı çıkarır (örn. uçak avionics).
+Sistem analisti ile yazılım mühendisi arasındaki fark nedir?|Analist yalnız analiz aşamasıyla ilgilenir, mühendis tüm aşamalardadır|Analist tüm aşamalarda çalışır|İkisi aynı kişidir|Mühendis yalnız kod yazar|Mühendis programcı değildir ama programcının yeteneklerine sahiptir.
+Yazılım mühendisinin temel hedefi nedir?|Üretimin en az maliyet ve en yüksek nitelikte yapılması|En çok kod yazmak|Yalnız test yapmak|En hızlı donanım alımı|Mantıksal boyutla ve insanlarla ilgilenir.
+Yazılım hatalarının en büyük payı hangi grupta yer alır?|Belgeleme ve diğerleri (%35)|Kodlama (%30)|Mantıksal tasarım (%20)|İşlevsel tasarım (%15)|Slayttaki dağılım.
+Hata düzeltme maliyeti aşamalar ilerledikçe nasıl değişir?|Giderek artar (analiz 1, işletim 100)|Giderek azalır|Sabit kalır|Rastgele değişir|Hatalar yayılma özelliği gösterir.
+Yazılım sistemleri hangi ölçütlere göre sınıflandırılır?|İşlev, zamana dayalı özellik ve boyut|Renk, fiyat ve marka|Dil, ülke ve yıl|Hız ve ağ|Slayttaki üç sınıflandırma.
+İşletim sistemleri boyuta göre hangi sınıfa girer?|Büyük (100.000-1 milyon satır)|Küçük|Orta|Çok büyük|PC oyunları küçük, CAD orta sınıftır.
+Yazılım kalite sağlama etkinlikleriyle ne sağlanır?|Maliyet düşer, yönetim kolaylaşır, belgeleme ve standart sorunları giderilir|Maliyet artar|Belge azalır|Test kalkar|Ara ürünlerin kalite standartları denetlenir.
+Slayta göre yazılım neye benzetilir?|Kil veya cam gibi; tamamlanınca değiştirmesi zordur|Oyun hamuru gibi kolayca değişir|Su gibi|Kağıt gibi|İngilizce adı yumuşak izlenimi verir.
+"Numara öğütmek" deyimi hangi yazılım türü için kullanılır?|Mühendislik/bilimsel yazılım|Sistem yazılımı|Gömülü yazılım|Ağ uygulaması|Büyük hacimli verilerle uğraşır.
+Genellikle müşteriye özel tasarlanan yazılım türü hangisidir?|Şirket/kurumsal yazılım|Uygulama yazılımı|Gömülü yazılım|Legacy yazılım|İş süreçleri bilgisine sahip olmalıdır.
+Farklı müşterilerin kullanabileceği genel amaçlı hazır yazılım hangisidir?|Uygulama yazılımı (off-the-shelf)|Gömülü yazılım|Legacy yazılım|Sistem yazılımı|Kelime işlem, otomasyon programları.
+Yanıt verme süresinin zaman aşımını geçmemesi gereken yazılım hangisidir?|Gömülü (gerçek zamanlı) yazılım|Sistem yazılımı|Bilimsel yazılım|Legacy yazılım|Geç gelen hassas yanıt yerine yeterli hızlı yanıt önemli olabilir.
+B2C neyi ifade eder?|Doğrudan son kullanıcıya satış|İki veya daha fazla firma arasında çalışan uygulamalar|Çoktan çoğa işbirliği|Donanım satışı|B2B firmalar arasıdır.
+İki veya daha fazla ticari firma arasında çalışan ağ uygulamaları hangisidir?|B2B|B2C|Legacy|CAD|Business to Business.
+Yazılım yaşam döngüsü hangi aralığı kapsar?|Fikir olarak doğmasından kullanım dışı bırakılmasına kadar|Yalnız kodlama|Yalnız test|Yalnız satış|Yeni yazılım eskinin yerine hazırlanabilir.
+4. kuşak (veri yapısal) diller hangileridir?|CICS ve SQL|Pascal ve Basic|LISP ve Prolog|CSP ve OCCAM|BMG notundaki 'CISC' yazım hatasıdır, slaytta CICS yazıyor.`,
+"Yaşam döngüsü ve süreç modelleri (slayt)":`Çözümleme (analiz) hangi soruya yanıt verir?|Ne yapılacak?|Nasıl yapılacak?|Doğru yaptın mı?|Ne zaman bitecek?|Tasarım: nasıl, sınama: doğru yaptın mı.
+Tasarım aşaması hangi soruya yanıt verir?|Nasıl yapılacak?|Ne yapılacak?|Doğru yaptın mı?|Neden yapılacak?|Haydi yap: gerçekleme.
+Yaşam döngüsü neden döngü biçiminde ele alınır?|Gereksinimler sürekli değişir ve genişler|Programlar hata yapmaz|Test gerekmez|Donanım değişmez|Geriye dönüp tekrar ilerlenebilir.
+Personel ve donanım gereksinimi, fizibilite ve proje planı hangi aşamadadır?|Planlama|Analiz|Tasarım|Bakım|Olurluluk çalışması yapılır.
+Yaşam döngüsü temel adımlarına başka ne ad verilir?|Çekirdek süreçler|Metodolojiler|Belirtimler|Prototipler|Core processes.
+Süreç modelleri neyi tanımlar?|Süreçlerin hangi düzen ve sırada uygulanacağını|Programın rengini|Ağ topolojisini|Veri türlerini|Ayrıntı değil, genel yapı rehberidir.
+Veri akış şemaları hangi belirtim yöntemi grubundadır?|Süreç akışı|Süreç tanımlama|Veri tanımlama|Metodoloji|Yapısal şemalar ve nesne şemaları da bu gruptadır.
+Veri sözlüğü hangi belirtim yöntemi grubundadır?|Veri tanımlama|Süreç akışı|Süreç tanımlama|Prototipleme|Nesne-ilişki modeli ve veri tabanı tabloları da.
+Karar tabloları hangi belirtim yöntemi grubundadır?|Süreç tanımlama|Veri tanımlama|Süreç akışı|Metodoloji|Düz metin, algoritma, karar ağaçları da.
+Herhangi bir model veya yöntemin olmadığı, kişiye bağımlı ilkel model hangisidir?|Gelişigüzel model|Barok modeli|Çağlayan modeli|V modeli|60'lı yıllarda tek kişilik ortam.
+Belgelemeyi ayrı süreç sayan ve geri dönüşleri tanımsız bırakan model hangisidir?|Barok modeli|Çağlayan modeli|Helezonik model|Evrimsel model|70'li yıllar, günümüzde önerilmiyor.
+Barok modelin aksine belgelemeyi üretimin doğal parçası sayan, geri dönüşleri tanımlı model?|Çağlayan (Şelale) modeli|Gelişigüzel model|Araştırma tabanlı model|Artırımsıl model|Geleneksel model olarak da bilinir.
+Çağlayan modeli hangi projeler için uygundur?|İyi tanımlı, kısa sürede üretilebilecek projeler|Belirsizliği yüksek projeler|Araştırma projeleri|Sürekli değişen gereksinimli projeler|Kullanımı giderek azalıyor.
+Çağlayan modelin sorunlarından biri hangisidir?|Yazılımın kullanıcıya ulaşma zamanı uzundur|Hiç belge yoktur|Risk analizi fazladır|Kullanıcı çok katılır|Gereksinim yanlışlarını düzeltmek pahalıdır.
+Sol tarafı üretim, sağ tarafı sınama işlemleri olan model hangisidir?|V modeli|Helezonik model|Evrimsel model|Barok modeli|Verification ve validation planları erken vurgulanır.
+V modelinin dezavantajı hangisidir?|Risk çözümleme aktivitelerini içermez|Doğrulama planları yoktur|Kullanıcı katkısını azaltır|Yönetimi zordur|Aşamalar arası tekrarlamayı kullanmaz.
+Risk analizi olgusunun ön plana çıktığı model hangisidir?|Helezonik (spiral) model|V modeli|Çağlayan modeli|Barok modeli|Prototip yaklaşımı vardır.
+Helezonik modelin dört adımı hangisidir?|Planlama, risk analizi, üretim, kullanıcı değerlendirmesi|Analiz, tasarım, kod, test|Planlama, kodlama, test, bakım|Fikir, çizim, kod, satış|Her döngü bir fazdır.
+Gereksinim tanımlama fazında hızlıca yapılan kısmi gerçekleştirme hangisidir?|Prototipleme|Barok modeli|Çağlayan modeli|Legacy yazılım|Müşteri memnun olana kadar düzeltilir.
+Prototiplemenin avantajı hangisidir?|Kullanıcı sistem gereksinimlerini görebilir|Belgelendirme mükemmeldir|Maliyet sıfırdır|Müşteri hiç katılmaz|Yanlış anlamaları engeller, risk kontrolü sağlar.
+Coğrafi olarak yayılmış çok birimli organizasyonlar (banka) için önerilen model hangisidir?|Evrimsel geliştirme|Gelişigüzel model|V modeli|Barok modeli|Pilot uygulama, kullan, test et, güncelle, diğer birimlere taşı.
+Evrimsel geliştirmenin iki çeşidi hangisidir?|Keşifçi geliştirme ve atılacak prototipleme|Doğrusal ve döngüsel|Sistem ve bilimsel|Küçük ve büyük|Exploratory ve throw-away.
+Her sürümün biröncekini kapsayıp giderek daha çok işlev içerdiği model hangisidir?|Artırımsıl geliştirme|Barok modeli|Çağlayan modeli|Araştırma tabanlı model|Bir yandan kullanım, bir yandan üretim yapılır.
+Yap-at prototipi olarak da bilinen model hangisidir?|Araştırma tabanlı süreç modeli|Çağlayan modeli|V modeli|Helezonik model|Belirsizlik üzerine çalışır, yazılım atılır.
+Metodoloji nedir?|Yaşam döngüsü boyunca kullanılacak, uyumlu yöntemler bütünü (süreç modeli ve belirtim yöntemleri)|Tek bir programlama dili|Bir donanım türü|Bir ağ protokolü|Günümüzde çoğunlukla Çağlayan veya Helezonik modele dayanır.
+Yourdon yapısal sistem tasarımı metodolojisi hangi modeli temel alır?|Çağlayan modeli|Helezonik model|V modeli|Barok modeli|Çok CASE aracı tarafından desteklenir.`};
+const G={"Finiteness":"Algoritma sonsuz döngüye girmeden sonlanmalı.","Generality":"Benzer problemlere uygulanabilecek kadar genel olmalı.","Modularity":"Küçük bağımsız modüllere bölünür, ayrı ayrı geliştirilir.","Clarity":"Adımlar açık ve anlaşılır olmalı.","Effectiveness":"Problem en kısa sürede ve en az kaynakla çözülür.","Feasibility":"Gerçek dünya koşullarında uygulanabilir olmalı.","Independence":"Giriş verisi dışında dış koşula bağlı olmamalı.","Traceability":"Adımlar izlenebilir, hata ayıklama kolaylaşır.","Pseudocode":"Sözde kod: insanların anlaması için kod benzeri dil.","Assembler":"2. kuşak dil; makine koduna yakın, sözde kod değil.","Makine dili":"1. kuşak dil; yalnızca 0 ve 1'lerden oluşur.","UML":"Algoritmayı veya sistemi diyagramla gösteren modelleme dili.","Doğrusal":"Döngü ve kontrol yapısı yok; adımlar sırayla işlenir.","Mantıksal":"Kontrol (karar) yapıları içerir.","Döngüsel":"Döngü yapısı içerir.","Özyinelemeli":"Notlardaki üç algoritma türü arasında yer almaz.","Union":"Değişkenler aynı bellek alanını paylaşır; son atanan değer geçerli.","Struct":"Farklı türde verileri bir arada tutan yeni veri yapısı.","Dizi":"Aynı türden elemanların ardışık tutulduğu yapı.","Ağaç":"Root, ara düğüm ve yaprak düğümlerden oluşur; arama için uygun.","Karakter":"Temel veri yapısı (A, B, C gibi).","Tamsayı":"Temel veri yapısı (1, 2, 3 gibi).","Kesirli sayı":"Temel veri yapısı (ondalıklı sayılar).","Bağlantılı liste":"Her eleman değerinin yanında sonraki elemanın adresini tutar.","Graf":"Düğümler ve ayrıtlardan oluşur.","Tablo":"İlişkisel veri modelinin yapı taşı; SQL ile sorgulanır.","Root":"Ağacın en üstteki düğümü (kök).","Leaf":"Altında çocuğu olmayan düğüm (yaprak).","Child":"Bir düğüme alttan bağlı düğüm.","Ara düğüm":"Kök ve yaprak dışındaki düğümler.","LIFO":"Yığın: son giren ilk çıkar (CTRL+Z, tarayıcı sekmeleri).","FIFO":"Kuyruk: ilk giren ilk çıkar (CPU scheduling).","Hash":"Anahtarı formülle doğrudan adrese çevirir.","Rastgele":"Kısıtlama yok; yığın ve kuyruğun tersi.","İndeksli":"Her bloğun benzersiz adresi vardır, erişim süresi sabittir.","Ayrıt":"Grafta düğümler arasındaki bağlantı.","Kök":"Ağaçta en üst düğüm.","Yaprak":"Ağaçta çocuksuz düğüm.","Kayıt":"Tablodaki bir satır.","JSON":"Yarı yapısal veri; etiket veya key-value içerir.","SQL tablosu":"Yapısal veri; katı şema vardır.","Excel tablosu":"Yapısal veri; satır ve sütun şeması.","XML":"Yarı yapısal veri; etiketlerle hiyerarşi tanımlar.","Video":"Yapısal olmayan veri; bayt yığını olarak görülür.","Fotoğraf":"Yapısal olmayan veri.","Ses kaydı":"Yapısal olmayan veri.","Sıralı erişim":"Kayıtlar tek tek taranarak istenene ulaşılır.","Hash erişimi":"Hashed Files: anahtar formülle adrese dönüşür.","İndeksli erişim":"Doğrudan erişimin bir türü; sistem adrese atlar.","Doğrudan erişim":"Indexed ve Hashed dosyaları kapsayan genel başlık.","Hashing":"Anahtarı formülle disk adresine çevirir.","Normalizasyon":"Tekrarı ve anomalileri azaltmak için tabloları bölme.","DDL":"Tablo, indeks, görünüm oluşturma ve değiştirme dili.","DML":"Tablo içindeki veriyi yönetir (CRUD).","HTML":"Web sayfası işaretleme dili, veri tabanı dili değil.","1NF":"Her alanda tek değer; özel karakterle ayrılmış liste yok.","2NF":"Yalnız bir anahtara bağlı bilgi ayrı tabloya taşınır.","3NF":"Anahtar olmayan sütun başka anahtar olmayan sütuna bağlı olmaz.","4NF":"Birden fazla bağımsız 1-n ilişkiye izin vermez.","Foreign Key":"Başka tablonun birincil anahtarını gösterir.","Unique Key":"Tekrarsız değerler; Null olabilir.","Aday anahtar":"Varlığı kesin tanımlayabilen nitelikler (TC, öğrenci no).","Constraint":"Veriyi uzunluk, tür gibi koşullara bağlar.","Domain":"Niteliğin alabileceği tüm değerler kümesi.","Etki alanı":"Niteliğin alabileceği değerler kümesi (ör. 81 il).","Rol":"Varlığın ilişkideki işlevi (öğrencinin ALDIĞI ders).","Entity":"Diğerlerinden ayırt edilebilen tekil nesne.","Varlık":"Tekil nesne (ör. bir öğrenci).","Varlık kümesi":"Benzer varlıkların oluşturduğu küme.","Çoka-çok":"İki tarafta da çoklu eşleşme (öğrenci-ders).","Bire-bir":"Her kayıt en fazla bir kayıtla eşleşir (vatandaş-kimlik).","Bire-çok":"Bir kayıt çok kayıtla eşleşir (vatandaş-banka kartı).","Türetilen nitelik":"Başka niteliklerden hesaplanır (doğum tarihinden yaş).","Birleşik nitelik":"Birden fazla nitelikten oluşur (il, ilçe, mahalle).","Selection Sort":"Her turda en küçüğü bulup başa yerleştirir.","Insertion Sort":"Eklemeli: key soldaki sıralı kısma yerleştirilir.","Shell Sort":"Kabuk: gap ile uzak elemanları karşılaştırır, son tur Insertion.","Bubble Sort":"Komşuları karşılaştırıp takas eder; en büyük sona gider.","Quick Sort":"Pivot seçer; küçükler sola, büyükler sağa, özyinelemeli.","Merge Sort":"Böl ve birleştir: tek elemana bölüp sıralı birleştirir.","Ağ":"OSI 3. katman: IP ile yönlendirme.","Taşıma":"OSI 4. katman: uçtan uca iletim (TCP, UDP).","Oturum":"OSI 5. katman: iletişim oturumlarını yönetir.","Fiziksel":"OSI 1. katman: kablo, fiber gibi fiziksel araçlar.","Sunum":"OSI 6. katman: veri biçimi, şifreleme, sıkıştırma.","Uygulama":"OSI 7. katman: HTTP, FTP, SMTP; uygulamanın kendisi değil.","Veri bağlantı":"OSI 2. katman: Ethernet, Wi-Fi; çerçeve hataları.","Bus":"Tek omurga hat; hat bozulursa herkes etkilenir.","Star":"Merkezi birime (Hub/Switch) bağlanır; bir istasyon arızası ağı durdurmaz.","Ring":"Halka; bilgi akışı tek yönlüdür.","Mesh":"Tam bağlı yapı; hocanın üç topolojisinden biri değil.","Tek yönlü":"Ring topolojisinde akış tek yönlüdür.","Switch":"Adrese göre yalnız ilgili iki cihazı konuşturur.","Hub":"Yönlendirme yapmaz; yalnız cihazları birbirine bağlar.","Repeater":"Sinyali güçlendirip uzağa taşır.","NIC":"Ağ kartı; MAC adresi taşır.","MAC adresi":"Ağ kartına üretimde verilen benzersiz numara.","Half-duplex":"İki yön var ama sırayla.","Full-duplex":"Aynı anda hem gönderme hem alma.","Simplex":"Yalnızca tek yön; geri bildirim yok.","Fiber optik":"Işık darbesiyle veri iletir; çekirdek, yansıtıcı kılıf, kılıf.","Koaksiyel":"Kablolu TV; bakır çekirdek ve metal tabaka.","UTP":"Korumasız çift bükümlü; ev ve ofis ethernet (CAT5, CAT6).","STP":"Metal kalkanlı; fabrika ve sanayide kullanılır.","Crosstalk":"Bir kablonun başka kablonun sinyalinden etkilenmesi.","Jitter":"Kaynak ve hedef zamanlamasındaki fark.","Zayıflama":"Sinyal mesafeyle zayıflar.","Yansıma":"Sinyal kopukluklarında geri sinyal gelmesi.","MAN":"Şehir veya kampüs ölçeğinde ağ.","LAN":"Ev, okul, laboratuvar gibi sınırlı alan.","WAN":"Geniş alan; en büyüğü İnternet.","Chipset":"İşlemci, RAM türü ve takılacak aygıtları belirler.","SRAM":"Hızlı, çoğunlukla önbellekte, devreye entegre.","DRAM":"Ucuz, sistem belleği olarak kullanılır.","ROM":"Salt okunur bellek; önbellek değil.","SSD":"Depolama aygıtı; RAM değil.","Sistem":"Sistem yazılımı: derleyici, işletim sistemi.","Gömülü":"Bir ürünün parçası; gerçek zamanlı denetim yapar.","Kurumsal":"Ticari iş gereksinimleri (cari hesap, otomasyon).","Legacy":"Çok uzun süre kullanılan eski yazılım.","1.":"1. kuşak: makine dili.","2.":"2. kuşak: Assembler.","3.":"3. kuşak: Pascal, Basic, C++, Java gibi diller.","5.":"5. kuşak: yapay zeka ve paralel programlama."};
 const Q=[];for(const t in P)for(const l of P[t].split('\n')){const[q,a,b,c,d,i]=l.split('|');Q.push({t,q,a,o:[a,b,c,d],i})}
 const KEY='bmg-pratik';
-let S={seen:{},wrong:{},days:[],last:null};
+let S={seen:{},wrong:{},days:[],last:null,sel:{}};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const app=document.getElementById('app');
@@ -107,12 +239,18 @@ let s=0,k=S.days.includes(day())?0:1;while(S.days.includes(day(k))){s++;k++}
 el('h1','BMG pratik defteri');
 el('p',`Havuzda ${Q.length} soru var. Her testte 25 tanesi karışık gelir, önce görmediklerin seçilir.`);
 el('p',`Çalışma serin: ${s} gün.`+(S.last?` Son test: ${S.last}.`:''));
+el('p','Teste girecek konuları seç (hocanın söylediğine göre):',{className:'hint'});
+const KES=['Algoritma ve veri yapıları','Veri tabanı','Ağlar','Ağlar (slayt)','Yazılım mühendisliği','Yazılım mühendisliği (slayt)','Veri tabanı ve veri yapıları (ek)'],MUH=['İşletim sistemi ve programlama dilleri','Yaşam döngüsü ve süreç modelleri (slayt)'];
+Object.keys(P).forEach(t=>{if(S.sel[t]===undefined)S.sel[t]=t!=='Sıralama';
+const l=document.createElement('label');l.style.display='block';
+const c=document.createElement('input');c.type='checkbox';c.checked=S.sel[t];c.onchange=()=>{S.sel[t]=c.checked;save()};
+l.append(c,' '+t+' ('+Q.filter(x=>x.t===t).length+')'+(KES.includes(t)?' · kesin':MUH.includes(t)?' · muhtemel':''));app.append(l)});
 const r=el('div',null,{className:'row'});
 btn(r,'25 soruluk testi başlat',()=>start(false),'go');
 const w=Q.filter(x=>S.wrong[x.q]).length;
 if(w)btn(r,`Yanlışlarımı çalış (${w})`,()=>start(true))}
 function start(onlyWrong){
-let pool=mix(onlyWrong?Q.filter(x=>S.wrong[x.q]):Q);
+let pool=mix(onlyWrong?Q.filter(x=>S.wrong[x.q]):Q.filter(x=>S.sel[x.t]!==false));
 if(!onlyWrong)pool.sort((a,b)=>(S.seen[a.q]||0)-(S.seen[b.q]||0));
 T=mix(pool.slice(0,25)).map(x=>({...x,o:mix(x.o)}));A=[];n=0;show()}
 function show(){app.innerHTML='';const x=T[n];
@@ -130,8 +268,13 @@ el('h1',`${score} / ${T.length} doğru`);
 if(!bad.length)el('p','Yanlışın yok.');else{
 const c={};bad.forEach(([x])=>c[x.t]=(c[x.t]||0)+1);
 el('p','Tekrar etmen gereken konular: '+Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([t,v])=>`${t} (${v} yanlış)`).join(', ')+'.');
+el('p','Her yanlış sorunun şıklarına dokun: kavram kartı açılır. Yeşil çerçeve doğru, kırmızı senin cevabın.',{className:'hint'});
 bad.forEach(([x,you])=>{const d=el('div',null,{className:'note'});
-[[x.q,''],['Senin cevabın: '+you,'bad'],['Doğru cevap: '+x.a,'ok'],[x.i,'']].forEach(([t,cl])=>{const p=document.createElement('p');p.textContent=t;p.className=cl;d.append(p)})})}
+const h=document.createElement('p');h.textContent=x.q;h.style.fontWeight='700';d.append(h);
+const card=document.createElement('div');card.className='card';card.textContent='Özet: '+x.i;
+x.o.forEach(o=>{const b=btn(d,(o===x.a?'✓ ':o===you?'✗ ':'')+o,()=>{card.textContent='';const t=document.createElement('b');t.textContent=o+': ';card.append(t,G[o]||(o===x.a?x.i:'Bu seçenek bu sorunun cevabı değil. Doğru cevap: '+x.a+'. '+x.i))},'opt');
+b.className='opt'+(o===x.a?' rok':o===you?' rbad':'')});
+d.append(card)})}
 const r=el('div',null,{className:'row'});btn(r,'Yeni test başlat',()=>start(false),'go');btn(r,'Ana sayfa',home);scrollTo(0,0)}
 home();
 </script>
